@@ -26,8 +26,8 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import org.sopt.play.R
+import org.sopt.play.main.model.HomeProduct
 import org.sopt.play.main.presentation.HomeSampleData
-import org.sopt.play.main.presentation.model.HomeProduct
 import org.sopt.play.ui.preview.ComponentPreviews
 import org.sopt.play.ui.theme.SoptPalette
 import org.sopt.play.ui.theme.SoptTheme

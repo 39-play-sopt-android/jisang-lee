@@ -28,5 +28,7 @@ data class SoptColors(
     val buttonBackground: Color = SoptPalette.Black,
     val buttonContent: Color = SoptPalette.Gray1,
     val disabledBackground: Color = SoptPalette.Gray1,
-    val disabledContent: Color = SoptPalette.Gray3
+    val disabledContent: Color = SoptPalette.Gray3,
+    val cardBackground: Color = SoptPalette.Gray1,
+    val textBody: Color = SoptPalette.Gray5
 )

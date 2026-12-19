@@ -19,7 +19,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.sopt.play.post.model.Post
-import org.sopt.play.ui.theme.SoptPalette
 import org.sopt.play.ui.theme.SoptTheme
 
 @Composable
@@ -35,7 +34,7 @@ fun PostCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(cardShape)
-            .background(SoptPalette.Gray1)
+            .background(SoptTheme.colors.cardBackground)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick
@@ -75,13 +74,13 @@ fun PostCard(
         ) {
             Text(
                 text = post.title,
-                color = SoptPalette.Gray5,
+                color = SoptTheme.colors.textBody,
                 style = SoptTheme.typography.m16
             )
 
             Text(
                 text = post.content,
-                color = SoptPalette.Gray5,
+                color = SoptTheme.colors.textBody,
                 style = SoptTheme.typography.m14
             )
         }

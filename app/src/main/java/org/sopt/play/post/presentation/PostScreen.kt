@@ -99,7 +99,11 @@ fun PostScreen(
                 modifier = Modifier
                     .fillMaxSize(),
                 state = listState,
-                contentPadding = PaddingValues(horizontal = 16.dp),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    bottom = 92.dp
+                ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(

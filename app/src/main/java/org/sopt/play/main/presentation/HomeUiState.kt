@@ -1,6 +1,6 @@
 package org.sopt.play.main.presentation
 
-import org.sopt.play.main.presentation.model.HomeProduct
+import org.sopt.play.main.model.HomeProduct
 
 data class HomeUiState(
     val products: List<HomeProduct> = emptyList(),
