@@ -6,32 +6,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import org.sopt.play.auth.data.AuthRepository
 
 @Composable
 fun LoginRoute(
-    repository: AuthRepository,
     onLogin: () -> Unit,
     onSignUp: () -> Unit
 ) {
-    val viewModel: LoginViewModel = viewModel(
-        factory = viewModelFactory {
-            initializer {
-                LoginViewModel(
-                    repository = repository,
-                    savedStateHandle = createSavedStateHandle()
-                )
-            }
-        }
-    )
+    val viewModel: LoginViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current

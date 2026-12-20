@@ -2,6 +2,7 @@ package org.sopt.play.main.presentation
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -15,18 +16,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
 import org.sopt.play.main.presentation.component.MainBottomBar
@@ -39,20 +35,16 @@ import org.sopt.play.ui.theme.SoptTheme
 fun MainScreen(
     name: String,
     homeUiState: HomeUiState,
+    onSearchClick: () -> Unit,
     onMenuSelected: (String) -> Unit,
     onCategorySelected: (String) -> Unit,
     onFavoriteChanged: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier,
     startDestination: MainRoute = MainRoute.Home
 ) {
-    val navController = rememberNavController()
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = backStackEntry?.destination
-
+    val backStack = rememberNavBackStack(startDestination)
     val selectedTab = MainTab.entries.firstOrNull { tab ->
-        currentDestination?.hierarchy?.any { destination ->
-            destination.hasRoute(tab.route::class)
-        } == true
+        tab.route == backStack.lastOrNull()
     } ?: MainTab.HOME
 
     Scaffold(
@@ -64,50 +56,43 @@ fun MainScreen(
                 selectedTab = selectedTab,
                 onTabSelected = { tab ->
                     if (tab != selectedTab) {
-                        navController.navigate(tab.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
+                        backStack.subList(1, backStack.size).clear()
+                        if (tab.route != backStack.first()) {
+                            backStack.add(tab.route)
                         }
                     }
                 }
             )
         },
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = startDestination,
+        NavDisplay(
+            backStack = backStack,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
-            enterTransition = { EnterTransition.None },
-            exitTransition = { ExitTransition.None },
-            popEnterTransition = { EnterTransition.None },
-            popExitTransition = { ExitTransition.None },
-            predictivePopEnterTransition = { EnterTransition.None },
-            predictivePopExitTransition = { ExitTransition.None }
-        ) {
-            composable<MainRoute.Home> {
-                HomeScreen(
-                    name = name,
-                    uiState = homeUiState,
-                    onMenuSelected = onMenuSelected,
-                    onCategorySelected = onCategorySelected,
-                    onFavoriteChanged = onFavoriteChanged
-                )
+            transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
+            popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
+            predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
+            entryProvider = entryProvider {
+                entry<MainRoute.Home> {
+                    HomeScreen(
+                        name = name,
+                        uiState = homeUiState,
+                        onSearchClick = onSearchClick,
+                        onMenuSelected = onMenuSelected,
+                        onCategorySelected = onCategorySelected,
+                        onFavoriteChanged = onFavoriteChanged
+                    )
+                }
+                entry<MainRoute.Favorite> {
+                    PlaceholderTabScreen(title = "찜")
+                }
+                entry<MainRoute.MyPage> {
+                    PlaceholderTabScreen(title = "마이페이지")
+                }
             }
-
-            composable<MainRoute.Favorite> {
-                PlaceholderTabScreen(title = "찜")
-            }
-
-            composable<MainRoute.MyPage> {
-                PlaceholderTabScreen(title = "마이페이지")
-            }
-        }
+        )
     }
 }
 
@@ -149,6 +134,7 @@ private fun MainScreenPreview(
             MainScreen(
                 name = HomeSampleData.userName,
                 homeUiState = HomeUiState(products = HomeSampleData.products),
+                onSearchClick = {},
                 onMenuSelected = {},
                 onCategorySelected = {},
                 onFavoriteChanged = { _, _ -> },

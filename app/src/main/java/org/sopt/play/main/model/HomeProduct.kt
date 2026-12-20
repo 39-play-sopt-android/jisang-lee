@@ -1,4 +1,4 @@
-package org.sopt.play.main.presentation.model
+package org.sopt.play.main.model
 
 import androidx.annotation.DrawableRes
 

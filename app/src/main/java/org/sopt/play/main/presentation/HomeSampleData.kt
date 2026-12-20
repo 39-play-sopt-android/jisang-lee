@@ -1,7 +1,7 @@
 package org.sopt.play.main.presentation
 
 import org.sopt.play.R
-import org.sopt.play.main.presentation.model.HomeProduct
+import org.sopt.play.main.model.HomeProduct
 
 object HomeSampleData {
 

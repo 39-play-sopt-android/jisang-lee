@@ -1,8 +1,7 @@
 package org.sopt.play
 
 import android.app.Application
-import org.sopt.play.auth.data.AuthRepository
+import dagger.hilt.android.HiltAndroidApp
 
-class SoptApplication : Application() {
-    val authRepository by lazy { AuthRepository() }
-}
+@HiltAndroidApp
+class SoptApplication : Application()

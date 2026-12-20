@@ -5,6 +5,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -12,7 +14,8 @@ import kotlinx.coroutines.launch
 import org.sopt.play.auth.data.AuthRepository
 import org.sopt.play.auth.presentation.AuthValidator
 
-class LoginViewModel(
+@HiltViewModel
+class LoginViewModel @Inject constructor(
     private val repository: AuthRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -66,12 +69,21 @@ class LoginViewModel(
             return
         }
 
-        val isLoggedIn = repository.login(emailText, passwordText)
-        _uiState.update { state ->
-            state.copy(
-                isLoggedIn = isLoggedIn,
-                errorMessage = if (isLoggedIn) null else "이메일 또는 비밀번호가 올바르지 않아요."
-            )
+        viewModelScope.launch {
+            repository.login(emailText, passwordText)
+                .onSuccess { isLoggedIn ->
+                    _uiState.update { state ->
+                        state.copy(
+                            isLoggedIn = isLoggedIn,
+                            errorMessage = if (isLoggedIn) null else "이메일 또는 비밀번호가 올바르지 않아요."
+                        )
+                    }
+                }
+                .onFailure { throwable ->
+                    _uiState.update { state ->
+                        state.copy(errorMessage = throwable.message ?: "로그인하지 못했어요.")
+                    }
+                }
         }
     }
 

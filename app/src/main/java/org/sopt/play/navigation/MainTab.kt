@@ -1,10 +1,11 @@
 package org.sopt.play.navigation
 
 import androidx.annotation.DrawableRes
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 import org.sopt.play.R
 
-sealed interface MainRoute {
+sealed interface MainRoute : NavKey {
     @Serializable
     data object Home : MainRoute
 

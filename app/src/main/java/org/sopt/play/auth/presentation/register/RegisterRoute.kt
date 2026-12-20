@@ -4,31 +4,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import org.sopt.play.auth.data.AuthRepository
 
 @Composable
 fun RegisterRoute(
-    repository: AuthRepository,
     onRegister: () -> Unit
 ) {
-    val viewModel: RegisterViewModel = viewModel(
-        factory = viewModelFactory {
-            initializer {
-                RegisterViewModel(
-                    repository = repository,
-                    savedStateHandle = createSavedStateHandle()
-                )
-            }
-        }
-    )
+    val viewModel: RegisterViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentOnRegister by rememberUpdatedState(onRegister)
