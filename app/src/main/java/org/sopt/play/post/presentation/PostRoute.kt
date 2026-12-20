@@ -6,31 +6,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import org.sopt.play.auth.data.AuthRepository
-import org.sopt.play.post.data.PostRepository
 
 @Composable
-fun PostRoute(
-    postRepository: PostRepository,
-    authRepository: AuthRepository
-) {
-    val viewModel: PostViewModel = viewModel(
-        factory = viewModelFactory {
-            initializer {
-                PostViewModel(
-                    postRepository = postRepository,
-                    authRepository = authRepository
-                )
-            }
-        }
-    )
+fun PostRoute() {
+    val viewModel: PostViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current

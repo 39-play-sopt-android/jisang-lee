@@ -1,12 +1,15 @@
 package org.sopt.play.auth.data
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.sopt.play.auth.data.dto.AuthorizationCodeRequest
 import org.sopt.play.auth.model.User
 import org.sopt.play.network.apiResult
 
-class AuthRepository(
+@Singleton
+class AuthRepository @Inject constructor(
     private val service: AuthService
 ) {
     private var registeredUser: User? = null

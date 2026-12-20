@@ -6,6 +6,8 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -14,7 +16,8 @@ import org.sopt.play.auth.data.AuthRepository
 import org.sopt.play.post.data.PostRepository
 import org.sopt.play.post.model.Post
 
-class PostViewModel(
+@HiltViewModel
+class PostViewModel @Inject constructor(
     private val postRepository: PostRepository,
     private val authRepository: AuthRepository
 ) : ViewModel() {

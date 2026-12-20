@@ -1,11 +1,14 @@
 package org.sopt.play.post.data
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import org.sopt.play.network.apiResult
 import org.sopt.play.post.data.dto.CreatePostRequest
 import org.sopt.play.post.data.dto.UpdatePostRequest
 import org.sopt.play.post.model.Post
 
-class PostRepository(
+@Singleton
+class PostRepository @Inject constructor(
     private val service: PostService
 ) {
     suspend fun getPosts(keyword: String): Result<List<Post>> = apiResult {
