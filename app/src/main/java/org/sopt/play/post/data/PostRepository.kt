@@ -1,5 +1,6 @@
 package org.sopt.play.post.data
 
+import org.sopt.play.network.apiResult
 import org.sopt.play.post.data.dto.CreatePostRequest
 import org.sopt.play.post.data.dto.UpdatePostRequest
 import org.sopt.play.post.model.Post
@@ -7,7 +8,7 @@ import org.sopt.play.post.model.Post
 class PostRepository(
     private val service: PostService
 ) {
-    suspend fun getPosts(keyword: String): Result<List<Post>> = runCatching {
+    suspend fun getPosts(keyword: String): Result<List<Post>> = apiResult {
         service.getPosts(keyword = keyword).data.posts.map { post -> post.toPost() }
     }
 
@@ -16,7 +17,7 @@ class PostRepository(
         title: String,
         content: String,
         author: String
-    ): Result<Unit> = runCatching {
+    ): Result<Unit> = apiResult {
         service.createPost(
             authorizationCode = authorizationCode,
             request = CreatePostRequest(
@@ -32,7 +33,7 @@ class PostRepository(
         postId: Long,
         title: String,
         content: String
-    ): Result<Unit> = runCatching {
+    ): Result<Unit> = apiResult {
         service.updatePost(
             authorizationCode = authorizationCode,
             postId = postId,
@@ -46,7 +47,7 @@ class PostRepository(
     suspend fun deletePost(
         authorizationCode: String,
         postId: Long
-    ): Result<Unit> = runCatching {
+    ): Result<Unit> = apiResult {
         service.deletePost(
             authorizationCode = authorizationCode,
             postId = postId

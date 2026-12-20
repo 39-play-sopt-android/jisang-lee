@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.sopt.play.auth.data.AuthRepository
-import org.sopt.play.network.serverMessage
 import org.sopt.play.post.data.PostRepository
 import org.sopt.play.post.model.Post
 
@@ -90,7 +89,7 @@ class PostViewModel(
                 }
                 .onFailure { throwable ->
                     _uiState.update { state ->
-                        state.copy(errorMessage = throwable.serverMessage() ?: "게시글을 불러오지 못했어요.")
+                        state.copy(errorMessage = throwable.message ?: "게시글을 불러오지 못했어요.")
                     }
                 }
         }
@@ -142,7 +141,7 @@ class PostViewModel(
                 }
                 .onFailure { throwable ->
                     _uiState.update { state ->
-                        state.copy(errorMessage = throwable.serverMessage() ?: "게시글을 작성하지 못했어요.")
+                        state.copy(errorMessage = throwable.message ?: "게시글을 작성하지 못했어요.")
                     }
                 }
         }
@@ -196,7 +195,7 @@ class PostViewModel(
                 }
                 .onFailure { throwable ->
                     _uiState.update { state ->
-                        state.copy(errorMessage = throwable.serverMessage() ?: "게시글을 수정하지 못했어요.")
+                        state.copy(errorMessage = throwable.message ?: "게시글을 수정하지 못했어요.")
                     }
                 }
         }
@@ -231,7 +230,7 @@ class PostViewModel(
                 }
                 .onFailure { throwable ->
                     _uiState.update { state ->
-                        state.copy(errorMessage = throwable.serverMessage() ?: "게시글을 삭제하지 못했어요.")
+                        state.copy(errorMessage = throwable.message ?: "게시글을 삭제하지 못했어요.")
                     }
                 }
         }

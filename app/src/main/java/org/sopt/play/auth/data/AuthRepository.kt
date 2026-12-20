@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.sopt.play.auth.data.dto.AuthorizationCodeRequest
 import org.sopt.play.auth.model.User
+import org.sopt.play.network.apiResult
 
 class AuthRepository(
     private val service: AuthService
@@ -25,10 +26,10 @@ class AuthRepository(
         registeredPassword = password
     }
 
-    suspend fun login(email: String, password: String): Result<Boolean> = runCatching {
-        val user = registeredUser ?: return@runCatching false
+    suspend fun login(email: String, password: String): Result<Boolean> = apiResult {
+        val user = registeredUser ?: return@apiResult false
         if (email.trim() != user.email || password != registeredPassword) {
-            return@runCatching false
+            return@apiResult false
         }
 
         authorizationCode = service.issueAuthorizationCode(

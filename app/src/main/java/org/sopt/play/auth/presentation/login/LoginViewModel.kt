@@ -76,9 +76,9 @@ class LoginViewModel(
                         )
                     }
                 }
-                .onFailure {
+                .onFailure { throwable ->
                     _uiState.update { state ->
-                        state.copy(errorMessage = "로그인하지 못했어요.")
+                        state.copy(errorMessage = throwable.message ?: "로그인하지 못했어요.")
                     }
                 }
         }
